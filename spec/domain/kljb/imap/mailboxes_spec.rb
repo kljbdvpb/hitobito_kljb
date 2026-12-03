@@ -22,9 +22,10 @@ describe Kljb::Imap::Mailboxes do
   end
 
   it 'verschiebt Mails in den Ordner mit Namespace' do
+    allow(MailConfig).to receive(:legacy?).and_return(false)
+    allow(MailConfig).to receive(:retriever_imap).and_return(address: 'imap.example.com')
     imap = double(:net_imap, uid_move: nil)
     connector = Imap::Connector.new
-    allow(connector).to receive(:imap_config).and_return(address: 'imap.example.com')
     connector.instance_variable_set(:@imap, imap)
     allow(connector).to receive(:perform).and_yield
     allow(connector).to receive(:select_mailbox)
