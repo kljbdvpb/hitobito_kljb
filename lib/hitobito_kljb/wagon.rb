@@ -57,6 +57,9 @@ module HitobitoKljb
       MailRelay::Lists.prepend Kljb::MailRelay::StripAuthHeaders
       Messages::BulkMail::MailFactory.prepend Kljb::MailRelay::BulkMailStripAuthHeaders
 
+      # IMAP-Ordner des Verteiler-Postfachs (Dovecot-Namespace "INBOX."), siehe app/domain/kljb/imap/mailboxes.rb
+      Kljb::Imap::Mailboxes.apply!
+
       # Spitzname auch in vCard, API (Legacy-REST, JSON:API), Etiketten, Listenkoepfen und
       # Event-Kontaktattributen ausblenden (siehe app/domain/kljb/hide_nickname)
       Export::Vcf::Vcards.prepend Kljb::Export::Vcf::HideNickname
